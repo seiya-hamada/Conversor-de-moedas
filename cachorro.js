@@ -2,15 +2,20 @@ const convertButton = document.querySelector(".convert-button")
 const currencySelectConverted = document.querySelector(".currency-select-converted")
 const currencySelectToConvert = document.querySelector(".currency-select-to-convert")
 
-function convertValues() {
+async function convertValues () {
     const inputCurrencyValue = document.querySelector(".valorConverter").value
     const currencyValueToConvert = document.querySelector("#toConvert")
     const currencyValueConverted = document.querySelector("#converted")
 
-    const dolarToday = 6
-    const euroToday = 6.5
-    const ieneToday = 0.037
-    const realToday = 1
+
+    const data = await fetch("https://economia.awesomeapi.com.br/last/USD-BRL,EUR-BRL,BTC-BRL,JPY-BRL").then( response => response.json())
+
+    const dolarToday = data.USDBRL.high;
+    const euroToday = data.EURBRL.high;
+    const ieneToday = data.JPYBRL.high;
+    const realToday = 1;
+
+    console.log(data)
 
     const currencies = {
         real: {
@@ -43,12 +48,16 @@ function convertValues() {
 
     currencyValueToConvert.innerHTML = new Intl.NumberFormat(selectedCurrencyFrom.locale, {
         style: "currency",
-        currency: selectedCurrencyFrom.currency
+        currency: selectedCurrencyFrom.currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 4
     }).format(inputCurrencyValue)
 
     currencyValueConverted.innerHTML = new Intl.NumberFormat(selectedCurrencyTo.locale, {
         style: "currency",
-        currency: selectedCurrencyTo.currency
+        currency: selectedCurrencyTo.currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 4
     }).format(convertedValue)
 
 }
